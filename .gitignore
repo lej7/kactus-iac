@@ -1,0 +1,12 @@
+# Fichiers sensibles : jamais dans ce dépôt public (épreuve 5)
+.env
+*.env
+*.key
+*.pem
+# Sauvegarde de la clé privée du contrôleur Sealed Secrets
+sealed-secrets-key*.yaml
+# Dossier local pour tout fichier sensible de travail
+prive/
+# Fichiers temporaires des éditeurs
+*.swp
+*~
