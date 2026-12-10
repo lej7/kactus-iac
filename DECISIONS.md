@@ -9,7 +9,7 @@ Chaque décision suit le format : ce qui était proposé / ce que j'ai retenu / 
 
 ## D2. Tags d'image explicites au lieu de `latest` (07/12/2026)
 - **Proposé** : toutes les images en tag `latest`, « pour toujours disposer des dernières versions stables ».
-- **Retenu** : site `jules77940/kactus-wordpress:<initiales><numéro>`, comme le demande la fiche d'environnement ; base `mariadb:12.3`.
+- **Retenu** : site `jules77940/kactus-web:<initiales><numéro>`, comme le demande la fiche d'environnement ; base `mariadb:12.3`.
 - **Pourquoi** : `latest` change sans prévenir et n'est pas forcément stable (le 07/12/2026, `mariadb:latest` pointait sur la 13.1, une version non LTS). Avec `latest`, Kubernetes retélécharge l'image à chaque démarrage de Pod, ce qui use le quota Docker Hub. Un `git revert` ne ramène la v1 que si le manifeste change de tag (épreuve 2). Le rapport Trivy doit porter sur une image identifiable (épreuve 6).
 
 ## D3. Secrets chiffrés avec Sealed Secrets (07/12/2026)
@@ -24,7 +24,7 @@ Chaque décision suit le format : ce qui était proposé / ce que j'ai retenu / 
 
 ## D5. Image web sur un dépôt Docker Hub public (07/12/2026)
 - **Proposé** : un compte Docker Hub gratuit.
-- **Retenu** : dépôt `jules77940/kactus-wordpress` **public** ; sur la VM, la connexion se fait avec un jeton d'accès limité (lecture/écriture, avec une date d'expiration), pas avec le mot de passe du compte.
+- **Retenu** : dépôt `jules77940/kactus-web` **public** ; sur la VM, la connexion se fait avec un jeton d'accès limité (lecture/écriture, avec une date d'expiration), pas avec le mot de passe du compte.
 - **Pourquoi** : le nœud Minikube télécharge les images sans identifiant, donc un dépôt privé imposerait un secret de téléchargement en plus. L'image ne contient aucun secret. Limite connue : sur la VM, le jeton est stocké en base64, donc non chiffré, dans `~/.docker/config.json`. C'est acceptable pour une VM de TP.
 
 ## D6. Règles réseau : à écrire en phase 4
